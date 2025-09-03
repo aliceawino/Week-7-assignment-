@@ -1,0 +1,32 @@
+# Task 1: Load and Explore the Dataset
+import pandas as pd
+
+# 1. Load the dataset (example: Sales data)
+df = pd.read_csv("sales_data.csv")   # replace with your dataset file
+
+# 2. Display the first few rows
+print("First 5 rows of the dataset:")
+print(df.head())
+
+# 3. Explore the structure of the dataset
+print("\nDataset Information:")
+print(df.info())
+
+print("\nMissing values in each column:")
+print(df.isnull().sum())
+
+# 4. Clean the dataset (drop or fill missing values)
+df = df.fillna(0)   # filling missing values with 0 for sales data
+
+# Task 2: Basic Data Analysis
+# 1. Compute basic statistics
+print("\nBasic Statistics of numerical columns:")
+print(df.describe())
+
+# 2. Perform grouping (example: group by Region and compute average Sales)
+print("\nAverage Sales by Region:")
+print(df.groupby("Region")["Sales"].mean())
+
+# 3. Identify patterns (example: correlation between numerical features)
+print("\nCorrelation Matrix:")
+print(df.corr())
